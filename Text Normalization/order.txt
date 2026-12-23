@@ -1,0 +1,13 @@
+# Order of Text Cleaning :-
+Text Extraction
+Remove  HTML Tags
+Remove URLs
+Lowercase
+Expand Contractions
+Remove Emojis
+Correct Spelling
+Remove Punctuation
+Remove Extra Whitespace
+Remove Duplicate Content
+Tokenization (converts text into tokens(small parts))
+Lemmatization/stemming

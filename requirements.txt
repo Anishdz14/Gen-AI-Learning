@@ -1,0 +1,10 @@
+#What and all modules we installed
+langchain
+langchain_google_genai
+langchain-community
+langchain_ollama
+pypdf
+docx2txt
+contractions
+emoji
+textblob
