@@ -47,22 +47,43 @@ class TextNormalization:
         self.data = re.sub(f'[{punc}]','',self.data)
     def remove_whitespace(self) -> str:
         self.data = re.sub(r'\s+',' ',self.data)
-    def tokenize(self) -> str:
-        import nltk
-        from nltk.tokenize import word_tokenize, sent_tokenize
 
-        print("1. Word Tokenization")
-        print("2. Sentence Tokenization")
-        option = input("Enter your choice (1 or 2): ")
+#We can skip this step if we are using Spacy for lemmatization as it has its own tokenizer.
+    # def tokenize(self) -> str:     
+    #     import nltk
+    #     from nltk.tokenize import word_tokenize, sent_tokenize
 
-        nltk.download('punkt', quiet=True)
-        if option == "1":
-            self.data = word_tokenize(self.data)
-        elif option == "2":
-            self.data = sent_tokenize(self.data)
-        else:
-            print('Invalid Option')
-        
+    #     print("1. Word Tokenization")
+    #     print("2. Sentence Tokenization")
+    #     option = input("Enter your choice (1 or 2): ")
+
+    #     nltk.download('punkt', quiet=True)
+    #     if option == "1":
+    #         self.data = word_tokenize(self.data)
+    #     elif option == "2":
+    #         self.data = sent_tokenize(self.data)
+    #     else:
+    #         print('Invalid Option')
+
+    def mlp_text_cleaning(self) -> str:
+        from nltk.stem import SnowballStemmer
+        import spacy
+        try:
+            option = int(''' 1. Stemming\n 2. Lemmatization''')
+            if option == 1:
+                stemmer = SnowballStemmer('english')
+                self.data = " ".join([stemmer.stem(token) for token in self.data.split()])
+            elif option == 2:
+                nlp = spacy.load("en_core_web_sm")
+                tokens = nlp(self.data)
+                tokens = [token.lemma_ for token in tokens]
+                self.data = " ".join(tokens)
+            else:
+                raise ValueError("Invalid option. Please choose either 1 or 2.")
+        except Exception as e:
+            print(f"Error: {e}")
+            
+
 
 
 
