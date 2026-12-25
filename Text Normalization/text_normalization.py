@@ -7,7 +7,7 @@ class TextNormalization:
             print('Invalid Data Type')
             exit()
     def remove_html_tags(self) -> str:
-        self.data = re.sub(r'</?[a-zA-Z0-9]+>',',self.data')
+        self.data = re.sub(r'</?[a-zA-Z0-9]+>','',self.data)
     def remove_urls(self) -> str:
         self.data = res = re.sub(r'https?://www\.[a-zA-Z0-9]+\.[a-zA-Z0-9]{2,}','',self.data)
     def lower_case(self) -> str:
@@ -98,6 +98,23 @@ class TextNormalization:
 
 
 
+# Practice
+class text_normalization:
+    def __init__(self,data):
+        if type(data) == str:
+            self.data = data
+        else:
+            print("Invalid Data type")
+            exit()    
+
+    def remove_html_tag(self) -> str:
+        self.data = re.sub(r"</?[A-Za-z0-9]+>",'',self.data)
+    def remove_urls(self) -> str:
+        self.data = re.sub(r"https?://www\.[A-Za-z0-9]+\.[A-Za-z0-9](2,)",'',self.data)
+    def lower_case(self.data) -> str:
+        self.data = self.data.lower().strip()
+    
+        
 
 
 
@@ -111,7 +128,4 @@ class TextNormalization:
 
 
 
-
-
-
-
+# 
